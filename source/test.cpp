@@ -4,7 +4,9 @@
 TEST_REGISTRY
 
 int main() {
-    log(true, false, false, false);
+#ifdef DNTEST_USE_LOGGER
+    dn::log::init(true, false, false, false);
+#endif
 
     for (auto &test: TQ) {
         test();
@@ -12,7 +14,7 @@ int main() {
 
     log(errorCounter, "/", testCaseCounter, "test cases failed in", testCounter, "tests");
 
-#ifdef DN_TEST_USE_LOGGER
+#ifdef DNTEST_USE_LOGGER
     dn::log::flush();
 #endif
 

@@ -2,13 +2,13 @@
 // Created by Sam on 2024-03-23.
 //
 
-#ifndef DN_TEST_H
-#define DN_TEST_H
+#ifndef DNTEST_TEST_H
+#define DNTEST_TEST_H
 
 #include <cstdio>
-#if __has_include("dnLog/logger.h")
-    #include "dnLog/logger.h"
-    #define DN_TEST_USE_LOGGER
+#if __has_include("dnLog/log.h")
+    #include "dnLog/log.h"
+    #define DNTEST_USE_LOGGER
 #else
     #include <iostream>
 #endif
@@ -19,8 +19,8 @@
 // Use dnLog if available, otherwise manually unpack and print
 template<typename... ARGS>
 static void log(ARGS &&... args){
-#ifdef DN_TEST_USE_LOGGER
-    dn::log::i("\tError:", message);
+#ifdef DNTEST_USE_LOGGER
+    dn::log::i(args...);
 #else
     ((std::cout << args << " "), ...);
     std::cout << std::endl;
@@ -69,4 +69,4 @@ static void expect(bool boolean, const char *message) {
     }
 }
 
-#endif //DN_TEST_H
+#endif //DNTEST_TEST_H
